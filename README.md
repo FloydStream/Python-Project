@@ -2,6 +2,20 @@
 
 基于 Python 和 Pygame 的 CS 电竞选手竞猜游戏，借鉴 Blast.tv 的竞猜形式，支持键盘和语音输入。
 
+## 游戏截图
+
+### 猜测界面
+
+![猜测界面](screenshots/gameplay.png)
+
+### 启动界面
+
+![启动界面](screenshots/start.jpg)
+
+### 获胜界面
+
+![获胜界面](screenshots/result.png)
+
 ## 功能
 
 - Noob 和 Expert 两种难度，分别使用 18 条和 553 条选手数据。
