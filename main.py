@@ -23,7 +23,7 @@ COLORS = {
 }
 
 CURRENT_YEAR = datetime.now().year
-FLAG_PATH = "E:\\For_py\\Code_PY\\program\\flags"
+FLAG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "flags")
 FLAG_SIZE = (28, 21)
 MAX_ATTEMPTS = 5
 
@@ -99,6 +99,9 @@ def get_player_by_name(players: List[Dict], name: str) -> Optional[Dict]:
     clean = name.strip().lower().replace(" ", "")
     return next((p for p in players if p["name"].lower().replace(" ", "") == clean), None)
 
+def normalize_text(value: str) -> str:
+    return value.strip().lower()
+
 def compare_players(guess: Dict, target: Dict) -> Dict:
     """比较猜测的选手和目标选手"""
     region_g = REGION_MAP.get(guess["country"], "Unknown")
@@ -110,9 +113,9 @@ def compare_players(guess: Dict, target: Dict) -> Dict:
         "country": {"value": guess["country"], "status": country_status},
         "age": {"value": age_g, "status": "high" if age_g > age_t else "low" if age_g < age_t else "exact"},
         "majapp": {"value": maj_g, "status": "high" if maj_g > maj_t else "low" if maj_g < maj_t else "exact"},
-        "name": (guess["name"], guess["name"] == target["name"]),
-        "team": (guess["team"], guess["team"] == target["team"]),
-        "role": (guess["role"], guess["role"] == target["role"])
+        "name": (guess["name"], normalize_text(guess["name"]) == normalize_text(target["name"])),
+        "team": (guess["team"], normalize_text(guess["team"]) == normalize_text(target["team"])),
+        "role": (guess["role"], normalize_text(guess["role"]) == normalize_text(target["role"]))
     }
 
 
@@ -338,7 +341,8 @@ class CSGOGuess:
             self.voice_tip = "未找到麦克风设备"
             self.voice_tip_timer = pygame.time.get_ticks()
             return
-
+ 
+ 
         self.listening = True
         
         try:
@@ -515,7 +519,7 @@ class CSGOGuess:
 
                 if i == 2 and values[i]:  # 显示国旗
                     try:
-                        flag_path = os.path.join(FLAG_PATH, f"{values[i]}.png")
+                        flag_path = os.path.join(FLAG_PATH, f"{values[i].replace(chr(32), chr(95))}.png")
                         flag = pygame.image.load(flag_path)
                         flag = pygame.transform.scale(flag, FLAG_SIZE)
                         flag_rect = flag.get_rect(center=(x + cell_w // 2, y + CELL_HEIGHT // 2))
